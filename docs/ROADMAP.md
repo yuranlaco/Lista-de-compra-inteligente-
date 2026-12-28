@@ -8,12 +8,14 @@
 - [x] Pesquisa e filtros
 - [x] Persistência no navegador
 
-## Fase 2 — SaaS multiutilizador
-- [ ] Configurar Supabase
+## Fase 2 — Base SaaS
+- [x] Estrutura inicial Supabase
+- [x] Migração PostgreSQL com RLS
+- [x] Tipos de dados e validação base
+- [ ] Configurar projecto Supabase real
 - [ ] Registo, login e recuperação de palavra-passe
-- [ ] Sincronização em vários dispositivos
-- [ ] Testes automatizados
-- [ ] Deploy contínuo
+- [ ] Sincronização cloud e migração de dados locais
+- [ ] Testes automatizados e deploy
 
 ## Fase 3 — Inteligência
 - [ ] Histórico de preços
@@ -22,7 +24,7 @@
 - [ ] Orçamento e relatórios
 
 ## Fase 4 — Monetização
-- [ ] Plano gratuito
-- [ ] Plano premium
-- [ ] Gestão de subscrições e pagamentos
+- [ ] Definir limites dos planos Free e Premium
+- [ ] Integrar fornecedor de pagamentos
+- [ ] Gestão de subscrições e cancelamentos
 - [ ] Métricas de produto
