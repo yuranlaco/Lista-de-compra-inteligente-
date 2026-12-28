@@ -1,42 +1,56 @@
 # Lista de Compra Inteligente
 
-Uma aplicação web para organizar compras, acompanhar despesas e planear listas de forma simples.
+SaaS em desenvolvimento para organizar compras, acompanhar despesas e planear listas. O mercado inicial considerado é Moçambique, com interface em português e moeda MZN.
 
-## Funcionalidades do MVP
+## Estado do projecto
+O repositório contém um MVP frontend funcional com armazenamento local e a estrutura inicial para evoluir para SaaS multiutilizador com Supabase. Autenticação cloud, sincronização entre dispositivos e pagamentos ainda não estão activos.
+
+## Funcionalidades actuais
 - Criar várias listas de compras.
-- Adicionar, editar, concluir e remover produtos.
-- Definir quantidade e preço unitário.
-- Calcular automaticamente subtotais e total da lista.
-- Pesquisar produtos e filtrar por estado.
-- Guardar os dados localmente no navegador.
+- Adicionar produtos, quantidades, unidades, categorias e preços.
+- Calcular subtotais e total em MZN.
+- Marcar produtos como comprados.
+- Pesquisar e filtrar produtos.
+- Guardar dados no navegador.
 
-## Tecnologias
+## Stack
 - React + TypeScript + Vite
 - CSS responsivo
-- LocalStorage no MVP
-- SQL preparado para PostgreSQL/Supabase
+- Supabase (estrutura inicial para PostgreSQL e Auth)
+- GitHub
 
 ## Executar localmente
-Requer Node.js 20 ou superior.
+Requer Node.js LTS (20 ou superior).
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abra o endereço indicado pelo Vite (normalmente http://localhost:5173).
+Abra o endereço indicado pelo Vite, normalmente http://localhost:5173.
+
+Verificar a compilação:
+
+```bash
+npm run build
+```
 
 ## Estrutura
-- `src/`: aplicação frontend.
-- `database/`: esquema SQL inicial.
-- `docs/`: visão do produto e roadmap.
-- `backend/`: documentação da futura API.
+- src/: aplicação frontend.
+- src/lib/: configuração e tipos partilhados.
+- database/: esquema SQL de referência.
+- supabase/migrations/: migrações versionadas.
+- docs/: produto, arquitectura, segurança e publicação.
+- backend/: notas para serviços futuros.
 
-## Próximas etapas
-1. Criar autenticação e contas de utilizador.
-2. Sincronizar listas na base de dados.
-3. Partilhar listas entre familiares.
-4. Comparar preços entre lojas.
-5. Criar planos gratuitos e pagos.
+## Configurar Supabase
+Consultar docs/DEPLOYMENT.md e docs/SAAS_ARCHITECTURE.md. Copiar .env.example para .env.local e preencher as variáveis públicas do Supabase.
 
-> O MVP atual guarda os dados apenas neste navegador. Ainda não existe sincronização entre dispositivos nem sistema de pagamentos.
+Nunca colocar a chave service_role no frontend ou no GitHub.
+
+## Próximos passos
+1. Criar o projecto Supabase.
+2. Implementar registo, login e recuperação de palavra-passe.
+3. Ligar listas e produtos à base de dados cloud.
+4. Migrar dados locais sem perda.
+5. Implementar partilha, histórico de preços e planos pagos.
